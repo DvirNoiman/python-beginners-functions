@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך הפונקציות המלא - פייתון</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Assistant', sans-serif; scroll-behavior: smooth; }
+        pre, code { font-family: 'Fira Code', monospace; direction: ltr; text-align: left; }
+        
+        /* תיקון מיקום כפתור ההעתקה ומניעת הסתרת טקסט */
+        .code-block { 
+            background-color: #1e1e1e; 
+            color: #d4d4d4; 
+            border-radius: 8px; 
+            padding: 1.25rem; 
+            padding-top: 3rem; /* הוספת ריפוד עליון כדי לפנות מקום לכפתור */
+            position: relative; 
+            margin-top: 1rem; 
+        }
+        
+        .copy-btn { 
+            position: absolute; 
+            top: 0.75rem; 
+            left: 0.75rem; 
+            background: #444; 
+            color: white; 
+            padding: 4px 12px; 
+            border-radius: 6px; 
+            font-size: 0.75rem; 
+            cursor: pointer; 
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            z-index: 10;
+        }
+        
+        .copy-btn:hover { 
+            background: #555; 
+            border-color: #888;
+        }
+
+        .type-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border-top-width: 6px; }
+        .type-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Hero Section -->
+    <header class="bg-indigo-700 text-white py-16 shadow-xl">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-5xl font-extrabold mb-4">פונקציות בפייתון 🛠️</h1>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">הבנת זרימת המידע: קלט (Input) ופלט (Output) הם הלב של כל תוכנית.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-12 max-w-6xl">
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- Type 1: No Input, No Output -->
+            <div class="type-card bg-white p-6 rounded-xl shadow-md border-rose-500">
+                <div class="flex items-center mb-4">
+                    <span class="bg-rose-100 text-rose-600 p-3 rounded-full ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636" />
+                        </svg>
+                    </span>
+                    <h2 class="text-2xl font-bold">1. ללא קלט וללא פלט</h2>
+                </div>
+                <p class="text-slate-600 mb-4">פונקציות אלו מבצעות פעולה "עצמאית" (כמו הדפסה למסך). הן לא צריכות מידע מבחוץ ולא מחזירות ערך להמשך חישוב.</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+                    <pre><code>def say_hello():
+    # פונקציה פשוטה שרק מדפיסה
+    print("שלום לכולם!")
+
+# קריאה לפונקציה
+say_hello()</code></pre>
+                </div>
+            </div>
+
+            <!-- Type 2: No Input, Has Output -->
+            <div class="type-card bg-white p-6 rounded-xl shadow-md border-amber-500">
+                <div class="flex items-center mb-4">
+                    <span class="bg-amber-100 text-amber-600 p-3 rounded-full ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </span>
+                    <h2 class="text-2xl font-bold">2. ללא קלט, עם פלט (Return)</h2>
+                </div>
+                <p class="text-slate-600 mb-4">הפונקציה מייצרת מידע בעצמה ומעבירה אותו חזרה לקוד הראשי בעזרת המילה <code>return</code>.</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+                    <pre><code>def get_pi():
+    # מחזירה ערך קבוע לשימוש בחישובים
+    return 3.14159
+
+# שמירת התוצאה במשתנה
+pi_value = get_pi()
+print(f"הערך של פאי הוא: {pi_value}")</code></pre>
+                </div>
+            </div>
+
+            <!-- Type 3: Has Input, No Output -->
+            <div class="type-card bg-white p-6 rounded-xl shadow-md border-blue-500">
+                <div class="flex items-center mb-4">
+                    <span class="bg-blue-100 text-blue-600 p-3 rounded-full ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+                        </svg>
+                    </span>
+                    <h2 class="text-2xl font-bold">3. עם קלט, ללא פלט</h2>
+                </div>
+                <p class="text-slate-600 mb-4">פונקציות שמקבלות פרמטרים ומבצעות איתם פעולה (כמו עדכון בסיס נתונים או הדפסה מעוצבת), אך לא מחזירות דבר.</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+                    <pre><code>def greet_user(name):
+    # מקבלת שם ומדפיסה הודעה אישית
+    print(f"שלום {name}, ברוך הבא למערכת!")
+
+# קריאה עם ארגומנט
+greet_user("אלכס")</code></pre>
+                </div>
+            </div>
+
+            <!-- Type 4: Has Input, Has Output -->
+            <div class="type-card bg-white p-6 rounded-xl shadow-md border-emerald-500">
+                <div class="flex items-center mb-4">
+                    <span class="bg-emerald-100 text-emerald-600 p-3 rounded-full ml-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                        </svg>
+                    </span>
+                    <h2 class="text-2xl font-bold">4. עם קלט ועם פלט</h2>
+                </div>
+                <p class="text-slate-600 mb-4">זהו הסוג הנפוץ ביותר בתוכנות מורכבות. הפונקציה מקבלת מידע, "מעבדת" אותו ומחזירה תוצאה חדשה.</p>
+                <div class="code-block">
+                    <button class="copy-btn" onclick="copyCode(this)">העתק</button>
+                    <pre><code>def calculate_area(width, height):
+    # מקבלת נתונים, מחשבת ומחזירה תוצאה
+    area = width * height
+    return area
+
+# שימוש בתוצאה לחישוב נוסף
+result = calculate_area(10, 5)
+print(f"השטח הוא: {result} סמ''ר")</code></pre>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Summary Section -->
+        <section class="mt-16 bg-indigo-50 p-8 rounded-2xl border border-indigo-100">
+            <h3 class="text-2xl font-bold mb-6 text-indigo-900">סיכום זרימת המידע 🐢</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 class="font-bold text-indigo-600 mb-2">קלט (Parameters)</h5>
+                    <p class="text-sm">המידע שנכנס בסוגריים של הפונקציה בזמן הקריאה לה.</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 class="font-bold text-indigo-600 mb-2">עיבוד (Logic)</h5>
+                    <p class="text-sm">מה שקורה בתוך גוף הפונקציה (החלק המוזח).</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <h5 class="font-bold text-indigo-600 mb-2">פלט (Return)</h5>
+                    <p class="text-sm">הערך ש"נפלט" החוצה מהפונקציה במקום שבו קראנו לה.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 py-8 text-center mt-12">
+        <p>מדריך פונקציות פייתון | הבנה = כוח 💪</p>
+    </footer>
+
+    <script>
+        function copyCode(btn) {
+            const code = btn.nextElementSibling.innerText;
+            const textarea = document.createElement('textarea');
+            textarea.value = code;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            const originalText = btn.innerText;
+            btn.innerText = 'הועתק!';
+            btn.classList.add('bg-emerald-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('bg-emerald-600');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
